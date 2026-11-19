@@ -1,86 +1,257 @@
-<!doctype html>
-<html lang="it">
-  <head>
-    <meta charset="utf-8">
-    <title>Esercizio auto</title>
-    <link href="https://jsdelivr.net" rel="stylesheet">
-  </head>
-  <body class="container my-4">
-    <h1>Auto usate</h1>
-    
-        <div class="mb-3">
-            <button id="btnCaricaTutto" class="btn btn-primary me-2">Visualizza Intero Archivio</button>
-            <button id="btnCaricaUniproprietario" class="btn btn-success">Visualizza Uniproprietario</button>
-        </div>
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Rivendita Auto Usate</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    </head>
+    <body>
+        <div class="container mt-3">
+            <div class="alert alert-success text-center"><h1>RIVENDITA AUTO USATE... QUASI NUOVE!</h1></div>
+            <!-- Sezione dei bottoni per la UI -->
+            <div class="container mb-3">
+                <div class="row">
+                    <div class="col-4">
+                        <!-- colonna 1: bottoni generali -->
+                        <div class="alert alert-primary text-center"><h2>Ricerche<br />Generiche</h2></div>
+                        <button class="btn btn-primary" id="btnCaricaArchivio">Carica archivio Auto</button>
+                        <button class="btn btn-primary" id="btnCaricaUniproprietario">Carica Auto Uniproprietario</button>
+                    </div>
+                    <div class="col-4">
+                        <!-- colonna 2: ricerca per marca e provincia -->
+                        <div class="alert alert-success text-center"><h2>Ricerche Marca o Provincia</h2></div>
+                        <div class="form-group mb-3">
+                            <label for="inputMarca" class="form-label">Marca</label>
+                            <input class="form-control mb-3" id="inputMarca" type="text" placeholder="es. Fiat">
+                            <button class="btn btn-success" id="btnCercaMarca">Trova Modelli</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="inputProvincia" class="form-label">Provincia</label>
+                            <input class="form-control mb-3" id="inputProvincia" type="text" placeholder="es. MN">
+                            <button class="btn btn-success" id="btnCercaProvincia">Trova auto in Provincia</button>
+                        </div>
+                        
+                    </div>
+                    <div class="col-4">
+                        <!-- colonna 3: ricerca per anno immatricolazione -->
+                        <div class="alert alert-warning text-center"><h2>Ricerca per Anni Immatricolazione</h2></div>
+                        <div class="form-group">
+                            <label for="inputAnnoMinimo" class="form-label">Anno iniziale</label>
+                            <input class="form-control" id="inputAnnoMinimo" type="text" placeholder="es. 2000">
+                            <label for="inputAnnoMassimo" class="form-label">Anno finale</label>
+                            <input class="form-control" id="inputAnnoMassimo" type="text" placeholder="es. 2025">
+                            <button class="btn btn-warning mt-3" id="btnCercaAnno">Auto Intervallo di Tempo</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        <div class="mb-3">
-            Provincia: 
-            <input type="text" id="provinciaRichiesta" class="form-control" placeholder="Es Milano">
-            <button id="btnCercaProvincia" class="btn btn-secondary">Cerca Provincia</button>
-        </div>
+            <!-- ViewBox per visualizzare i risultati delle funzioni JS -->
+            <div class="container" id="viewBox"><h3>Usa la UI per sfogliare il catalogo.</h3></div>
+        </div>        
 
-        <div class="mb-3">
-            Marca: 
-            <input type="text" id="marcaRichiesta" class="form-control" placeholder="marca">
-            <button id="btnCercaMarca" class="btn btn-secondary">Cerca marca</button>
-        </div>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+        <script>
+            /* ## my custom javascript here */
+            document.querySelector("#btnCaricaArchivio").addEventListener('click', async function (){
+                alert("Carico l'intero archivio di JSON...please wait!");
+            });
+            document.querySelector("#btnCaricaArchivio").addEventListener('click', async function (){
+                //alert("Vuoi caricare l'interto archivio...");
+                const promise = await fetch("autovetture.json");
+                const jsonArr = await promise.json();
+                let vb = document.querySelector("#viewBox");
+                
+                // costruisco tutto il codice HTML della tabella.
+                let resultTable = '<table class="table table-striped table-hover">';
+                resultTable += '<thead><tr>';
+                resultTable += '<th scope="col">#</th>';
+                resultTable += '<th scope="col">Marca</th>';
+                resultTable += '<th scope="col">Modello</th>';
+                resultTable += '<th scope="col">Anno Immatricolazione</th>';
+                resultTable += '<th scope="col">Provincia</th>';
+                resultTable += '<th scope="col">Uniproprietario</th>';
+                resultTable += '<th scope="col">Kilometraggio</th>';
+                resultTable += '</tr></thead>';
+                resultTable += '<tbody>';
+                    for(let i=0; i<jsonArr.length; i++){
+                        resultTable += '<tr>';
+                        resultTable += '<th scope="row">'+(i+1)+'</th>';
+                        resultTable += '<td>'+jsonArr[i].marca+'</td>';
+                        resultTable += '<td>'+jsonArr[i].modello+'</td>';
+                        resultTable += '<td>'+jsonArr[i].annoImmatricolazione+'</td>';
+                        resultTable += '<td>'+jsonArr[i].provincia+'</td>';
+                        resultTable += '<td>'+jsonArr[i].uniproprietario+'</td>';
+                        resultTable += '<td>'+jsonArr[i].kilometraggio+'</td>';
+                        resultTable += '</tr>';
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>AutoUsate s.n.c.</caption>';
+                resultTable += '</table>';
 
-        <div class="mb-4">
-            Immatricolazione da Anno: <input type="text" id="annoX" class="form-control" placeholder="2000"> 
-            a Anno: <input type="text" id="annoY" class="form-control" placeholder="2010">
-            <button id="btnCercaAnni" class="btn btn-secondary ms-2">Filtra per Anno</button>
-        </div>
+                // Inserisco il codice della tabella nella viewBox.
+                vb.innerHTML = resultTable;
+            });
+            document.querySelector("#btnCaricaUniproprietario").addEventListener('click', async function (){
+                //alert("Vuoi caricare l'interto archivio...");
+                const promise = await fetch("autovetture.json");
+                const jsonArr = await promise.json();
+                let vb = document.querySelector("#viewBox");
+                let cnt; // contatore per i json effettivamente visualizzati
+                
+                let resultTable = '<table class="table table-striped table-hover">';
+                resultTable += '<thead><tr>';
+                resultTable += '<th scope="col">#</th>';
+                resultTable += '<th scope="col">Marca</th>';
+                resultTable += '<th scope="col">Modello</th>';
+                resultTable += '<th scope="col">Anno Immatricolazione</th>';
+                resultTable += '<th scope="col">Provincia</th>';
+                resultTable += '<th scope="col">Uniproprietario</th>';
+                resultTable += '<th scope="col">Kilometraggio</th>';
+                resultTable += '</tr></thead>';
+                resultTable += '<tbody>';
+                    cnt = 0;
+                    for(let i=0; i<jsonArr.length; i++){
+                        if(jsonArr[i].uniproprietario == "true"){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].marca+'</td>';
+                            resultTable += '<td>'+jsonArr[i].modello+'</td>';
+                            resultTable += '<td>'+jsonArr[i].annoImmatricolazione+'</td>';
+                            resultTable += '<td>'+jsonArr[i].provincia+'</td>';
+                            resultTable += '<td>'+jsonArr[i].uniproprietario+'</td>';
+                            resultTable += '<td>'+jsonArr[i].kilometraggio+'</td>';
+                            resultTable += '</tr>';
+                            cnt++;
+                        }
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>Auto a sistema: '+cnt+'</caption>';
+                resultTable += '</table>';
 
-        <div id="viewBox" class="p-3 bg-white" style="border: solid 1px rgb(200,0,0); min-height: 100px;">
-            scegli un opzione
-        </div>
+                vb.innerHTML = resultTable;
+            });
+            document.querySelector("#btnCercaMarca").addEventListener('click', async function (){
+                //alert("Vuoi caricare l'interto archivio...");
+                const promise = await fetch("autovetture.json");
+                const jsonArr = await promise.json();
+                let vb = document.querySelector("#viewBox");
+                let marcaSrc = document.querySelector("#inputMarca").value;
+                let cnt; // contatore per i json effettivamente visualizzati
 
-    <!--qui mettiamo la tabella-->
-    <table class="table table-bordered table-striped">
-      <thead class="table-dark">
-        <tr>
-          <th>Marca</th>
-          <th>Modello</th>
-          <th>Anno</th>
-          <th>Provincia</th>
-          <th>Proprietario</th>
-          <th>KM</th>
-        </tr>
-      </thead>
-      <tbody id="tabellaAuto">
-        <!--qui mettiamo le righe della tabella-->
-      </tbody>
-    </table>
-    <script>
-      //qui scriviamo il codice javascript
-      let vb=document.querySelector("#viewBox");
-      let tBody=document.querySelector("#tabellaAuto");
+                let resultTable = '<table class="table table-striped table-hover">';
+                resultTable += '<thead><tr>';
+                resultTable += '<th scope="col">#</th>';
+                resultTable += '<th scope="col">Marca</th>';
+                resultTable += '<th scope="col">Modello</th>';
+                resultTable += '<th scope="col">Anno Immatricolazione</th>';
+                resultTable += '<th scope="col">Provincia</th>';
+                resultTable += '<th scope="col">Uniproprietario</th>';
+                resultTable += '<th scope="col">Kilometraggio</th>';
+                resultTable += '</tr></thead>';
+                resultTable += '<tbody>';
+                    cnt = 0;
+                    for(let i=0; i<jsonArr.length; i++){
+                        if(jsonArr[i].marca == marcaSrc){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].marca+'</td>';
+                            resultTable += '<td>'+jsonArr[i].modello+'</td>';
+                            resultTable += '<td>'+jsonArr[i].annoImmatricolazione+'</td>';
+                            resultTable += '<td>'+jsonArr[i].provincia+'</td>';
+                            resultTable += '<td>'+jsonArr[i].uniproprietario+'</td>';
+                            resultTable += '<td>'+jsonArr[i].kilometraggio+'</td>';
+                            resultTable += '</tr>';
+                            cnt++;
+                        }
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>Auto a sistema: '+cnt+'</caption>';
+                resultTable += '</table>';
 
-      //visualizza archivio
-      async function leggiArchivio(){
-        const promise=await fetch("auto.json");
-        const auto=await promise.json();
+                vb.innerHTML = resultTable;
+            });
+            document.querySelector("#btnCercaProvincia").addEventListener('click', async function (){
+                //alert("Vuoi caricare l'interto archivio...");
+                const promise = await fetch("autovetture.json");
+                const jsonArr = await promise.json();
+                let vb = document.querySelector("#viewBox");
+                let provinciaSrc = document.querySelector("#inputProvincia").value;
+                let cnt; // contatore per i json effettivamente visualizzati
+                
+                let resultTable = '<table class="table table-striped table-hover">';
+                resultTable += '<thead><tr>';
+                resultTable += '<th scope="col">#</th>';
+                resultTable += '<th scope="col">Marca</th>';
+                resultTable += '<th scope="col">Modello</th>';
+                resultTable += '<th scope="col">Anno Immatricolazione</th>';
+                resultTable += '<th scope="col">Provincia</th>';
+                resultTable += '<th scope="col">Uniproprietario</th>';
+                resultTable += '<th scope="col">Kilometraggio</th>';
+                resultTable += '</tr></thead>';
+                resultTable += '<tbody>';
+                    cnt = 0;
+                    for(let i=0; i<jsonArr.length; i++){
+                        if(jsonArr[i].provincia == provinciaSrc){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].marca+'</td>';
+                            resultTable += '<td>'+jsonArr[i].modello+'</td>';
+                            resultTable += '<td>'+jsonArr[i].annoImmatricolazione+'</td>';
+                            resultTable += '<td>'+jsonArr[i].provincia+'</td>';
+                            resultTable += '<td>'+jsonArr[i].uniproprietario+'</td>';
+                            resultTable += '<td>'+jsonArr[i].kilometraggio+'</td>';
+                            resultTable += '</tr>';
+                            cnt++;
+                        }
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>Auto a sistema: '+cnt+'</caption>';
+                resultTable += '</table>';
 
-        vb.innerHTML="Numero auto: "+ auto.length;
-        tBody.innerHTML="";//svuota la tabella
+                vb.innerHTML = resultTable;
+            });
+            document.querySelector("#btnCercaAnno").addEventListener('click', async function (){
+                const promise = await fetch("autovetture.json");
+                const jsonArr = await promise.json();
+                let vb = document.querySelector("#viewBox");
+                let annoIniziale = document.querySelector("#inputAnnoMinimo").value;
+                let annoFinale = document.querySelector("#inputAnnoMassimo").value;
+                let cnt; // contatore per i json effettivamente visualizzati
+                
+                let resultTable = '<table class="table table-striped table-hover">';
+                resultTable += '<thead><tr>';
+                resultTable += '<th scope="col">#</th>';
+                resultTable += '<th scope="col">Marca</th>';
+                resultTable += '<th scope="col">Modello</th>';
+                resultTable += '<th scope="col">Anno Immatricolazione</th>';
+                resultTable += '<th scope="col">Provincia</th>';
+                resultTable += '<th scope="col">Uniproprietario</th>';
+                resultTable += '<th scope="col">Kilometraggio</th>';
+                resultTable += '</tr></thead>';
+                resultTable += '<tbody>';
+                    cnt = 0;
+                    for(let i=0; i<jsonArr.length; i++){
+                        if(jsonArr[i].annoImmatricolazione >= annoIniziale && jsonArr[i].annoImmatricolazione <= annoFinale){
+                            resultTable += '<tr>';
+                            resultTable += '<th scope="row">'+(i+1)+'</th>';
+                            resultTable += '<td>'+jsonArr[i].marca+'</td>';
+                            resultTable += '<td>'+jsonArr[i].modello+'</td>';
+                            resultTable += '<td>'+jsonArr[i].annoImmatricolazione+'</td>';
+                            resultTable += '<td>'+jsonArr[i].provincia+'</td>';
+                            resultTable += '<td>'+jsonArr[i].uniproprietario+'</td>';
+                            resultTable += '<td>'+jsonArr[i].kilometraggio+'</td>';
+                            resultTable += '</tr>';
+                            cnt++;
+                        }
+                    }
+                resultTable += '</tbody>';
+                resultTable += '<caption>Auto a sistema: '+cnt+'</caption>';
+                resultTable += '</table>';
 
-        for(let i=0; i<auto.length; i++){
-          tBody.innerHTML+="<tr><td>"+auto[i].Marca+"</td><td>"+auto[i].Modello+"</td><td>"+auto[i].Anno+"</td><td>"+auto[i].Provincia+"</td><td>"+auto[i].Uniproprietario+"</td><td>"+auto[i].Kilometraggio+"</td></tr>";
-        }
-      }
-      //visualizza uniproprietario
-      async function cercaProprietario(){
-        const promise=await fetch("auto.json");
-        const auto=await promise.json();
-
-        vb.innerHTML="Selezionate auto uniproprietario: ";
-        tBody.innerHTML="";//svuota la tabella
-
-        for(let i=0; i<auto.length; i++){
-          //controlla se nel json l uniproprietario è true
-        }
-      }
-    </script>
-  </body>
-  
+                vb.innerHTML = resultTable;
+            });
+        </script>
+    </body>
 </html>
