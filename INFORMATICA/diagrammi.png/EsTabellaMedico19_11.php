@@ -44,8 +44,42 @@
                     $db=new mysqli("loclahost", "root", "root", "gestioneospedaliera");
                     $sql="SELECT *FROM medici";
                     $resultSet=$db->query($sql);
+                    $db->close();
+                    ?>
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">NOME</th>
+                                <th scope="col">COGNOME</th>
+                                <th scope="col">CODICE FISCALE</th>
+                                <th scope="col">NUMERO ALBO</th>
+                                <th scope="col">TELEFONO</th>
+                                <th scope="col">EMAIL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                                while($record=$resultSet->fetch_assoc()){
+                                    echo('<tr>
+                                        <th scope="row">'.$record['id'].'</th>
+                                        <td>'.$record['marca'].'</th>
+                                        <td>'.$record['nome'].'</th>
+                                        <td>'.$record['cognome'].'</th>
+                                        <td>'.$record['codice fiscale'].'</th>
+                                        <td>'.$record['numero albo'].'</th>
+                                        <td>'.$record['telefono'].'</th>
+                                        <td>'.$record['email'].'</th>
+                                    </tr>');
+                                }
+                            ?>
+                        </tbody>
+                    </table>
+                    <?php
+
+
             }
-        ?>
+            ?>
 
     </div>
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.1/dist/js/bootstrap.bundle.min.js" integrity="sha384-1a/pXj49ZQ1aHEmrJ+gMw1otqoVsYwlEnlD8mIfY2TV03r20Y0CN7uqx1tQogjPL" crossorigin="anonymous"></script>
