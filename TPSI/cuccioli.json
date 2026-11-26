@@ -1,0 +1,42 @@
+[
+  {
+    "Id": 1,
+    "Nome": "Leo",
+    "Razza": "Cane Corso",
+    "Provenienza": "Italia",
+    "Peso": 47,
+    "Anni": 3
+  },
+  {
+    "Id": 2,
+    "Nome": "Luna",
+    "Razza": "Pastore Tedesco",
+    "Provenienza": "Germania",
+    "Peso": 35,
+    "Anni": 6
+  },
+  {
+    "Id": 3,
+    "Nome": "Bella",
+    "Razza": "Akita Inu",
+    "Provenienza": "Giappone",
+    "Peso": 30,
+    "Anni": 4
+  },
+  {
+    "Id": 4,
+    "Nome": "Rocky",
+    "Razza": "Chihuahua",
+    "Provenienza": "Messico",
+    "Peso": 4,
+    "Anni": 1
+  },
+  {
+    "Id": 5,
+    "Nome": "Mia",
+    "Razza": "Pastore Tedesco",
+    "Provenienza": "Germania",
+    "Peso": 23,
+    "Anni": 9
+  }
+]

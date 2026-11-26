@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Archivio cani</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+  <div class="container mt-3">
+    <div class="alert alert-success  text-center"><h1>Archivio Cani</h1></div>
+    <div class="container mb-3">
+      <div class="row">
+        <div class="col-4">
+          <!-- colonna 1 bottoni generali -->
+          <div class="alert alert-primary text-center"><h2>Ricerche<br />Generiche</h2></div>
+          <button class="btn btn-primary" id="btnCaricaArchivio">Carica archivio cani</button>
+        </div>
+
+        <div class="col-4">
+          <!-- colonna 2 ricerca per razza e età -->
+          <div class="alert alert-success text-center"><h2>Ricerche Razza o Età</h2></div>
+          <div class="form-group mb-3">
+            <label for="inputRazza" class="form-label">Razza</label>
+            <input class="form-control mb-3" id="inputRazza" type="text" placeholder="es. Pastore Tedesco">
+            <button class="btn btn-success" id="btnCercaRazza">Trova per razza</button>
+          </div>
+          <div class="form-group">
+            <label for="inputAnni" class="form-label">Età inferiore a (anni)</label>
+            <input class="form-control mb-3" id="inputAnni" type="text" placeholder="es. 5">
+            <button class="btn btn-success" id="btnCercaAnni">Trova per età</button>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <!-- colonna 3 ricerca peso maggiore data la provenienza -->
+          <div class="alert alert-warning text-center"><h2>Peso Maggiore per Provenienza</h2></div>
+          <div class="form-group">
+            <label for="inputProvenienza" class="form-label">Provenienza</label>
+            <input class="form-control" id="inputProvenienza" type="text" placeholder="es. Germania">
+            <button class="btn btn-warning mt-3" id="btnCercaPesoMax">Trova cane piu pesante</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="container" id="viewBox"><h3>Usa la UI per sfogliarw il catalogo</h3></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    //visualizzare lista di tutti i cani
+    document.querySelector("#btnCaricaArchivio").addEventListener('click', async function (){
+      const promise = await fetch("cuccioli.json");
+      const jsonArr = await promise.json();
+
+      let vb = document.querySelector("#viewBox");
+
+      let resultTable = '<table class="table table-striped table-hover">';
+      resultTable += '<thead><tr>';
+      resultTable += '<th scope="col">Id</th>';
+      resultTable += '<th scope="col">Nome</th>';
+      resultTable += '<th scope="col">Razza</th>';
+      resultTable += '<th scope="col">Provenienza</th>';
+      resultTable += '<th scope="col">Peso</th>';
+      resultTable += '<th scope="col">Anni</th>';
+      resultTable += '</tr></thead>';
+      resultTable += '<tbody>';
+      for(let i=0; i<jsonArr.length; i++){
+        resultTable += '<tr>';
+        resultTable += '<th scope="row">'+jsonArr[i].Id+ '</th>';
+        resultTable += '<td>'+jsonArr[i].Nome+ '</td>';
+        resultTable += '<td>'+jsonArr[i].Razza+ '</td>';
+        resultTable += '<td>'+jsonArr[i].Provenienza+ '</td>';
+        resultTable += '<td>'+jsonArr[i].Peso+ '</td>';
+        resultTable += '<td>'+jsonArr[i].Anni+ '</td>';
+        resultTable += '</tr>';
+      }
+      resultTable += '</tbody>';
+      resultTable += '<caption>Archivio cani</caption>';
+      resultTable += '</table>';
+      vb.innerHTML = resultTable;
+    });
+
+    // ricerca x razza
+    document.querySelector("#btnCercaRazza").addEventListener('click', async function (){
+      const promise = await fetch("cuccioli.json");
+      const jsonArr = await promise.json();
+
+      let vb = document.querySelector("#viewBox");
+      let razzaSrc = document.querySelector("#inputRazza").value;
+      let cnt; 
+
+      let resultTable = '<table class="table table-striped table-hover">';
+      resultTable += '<thead><tr>';
+      resultTable += '<th scope="col">Id</th>';
+      resultTable += '<th scope="col">Nome</th>';
+      resultTable += '<th scope="col">Razza</th>';
+      resultTable += '<th scope="col">Provenienza</th>';
+      resultTable += '<th scope="col">Peso</th>';
+      resultTable += '<th scope="col">Anni</th>';
+      resultTable += '</tr></thead>';
+      resultTable += '<tbody>';
+      cnt = 0;
+      for(let i=0; i<jsonArr.length; i++){
+        if(jsonArr[i].Razza == razzaSrc){
+          resultTable += '<tr>';
+          resultTable += '<th scope="row">'+jsonArr[i].Id+ '</th>';
+          resultTable += '<td>'+jsonArr[i].Nome+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Razza+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Provenienza+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Peso+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Anni+ '</td>';
+          resultTable += '</tr>';
+          cnt++;
+        }
+      }
+      resultTable += '</tbody>';
+      resultTable += '<caption>Cani trovati '+cnt+'</caption>';
+      resultTable += '</table>';
+
+      if(cnt == 0){
+        vb.innerHTML = '<div class="alert alert-danger">nessun JSON trovato</div>';
+      } 
+      else {
+        vb.innerHTML = resultTable;
+      }
+    });
+
+    //ricerca x età massima
+    document.querySelector("#btnCercaAnni").addEventListener('click', async function (){
+      const promise = await fetch("cuccioli.json");
+      const jsonArr = await promise.json();
+      let vb = document.querySelector("#viewBox");
+      let anniMax = document.querySelector("#inputAnni").value;
+      let cnt; 
+
+      let resultTable = '<table class="table table-striped table-hover">';
+      resultTable += '<thead><tr>';
+      resultTable += '<th scope="col">Id</th>';
+      resultTable += '<th scope="col">Nome</th>';
+      resultTable += '<th scope="col">Razza</th>';
+      resultTable += '<th scope="col">Provenienza</th>';
+      resultTable += '<th scope="col">Peso</th>';
+      resultTable += '<th scope="col">Anni</th>';
+      resultTable += '</tr></thead>';
+      resultTable += '<tbody>';
+      cnt = 0;
+      for(let i=0; i<jsonArr.length; i++){
+        if(jsonArr[i].Anni <anniMax){
+          resultTable += '<tr>';
+          resultTable += '<th scope="row">'+jsonArr[i].Id+ '</th>';
+          resultTable += '<td>'+jsonArr[i].Nome+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Razza+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Provenienza+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Peso+ '</td>';
+          resultTable += '<td>'+jsonArr[i].Anni+ '</td>';
+          resultTable += '</tr>';
+          cnt++;
+        }
+      }
+      resultTable += '</tbody>';
+      resultTable += '<caption>Cani  trovati '+cnt+'</caption>';
+      resultTable += '</table>';
+
+      if(cnt == 0){
+        vb.innerHTML = '<div class="alert alert-danger">Nessun JSON trovato!</div>';
+      } 
+      else{
+        vb.innerHTML = resultTable;
+      }
+    });
+
+    //dati del cane con peso maggiore data la provenienza
+    document.querySelector("#btnCercaPesoMax").addEventListener('click', async function (){
+        const promise = await fetch("cuccioli.json");
+        const jsonArr = await promise.json();
+        let vb = document.querySelector("#viewBox");
+        let provenienzaSrc = document.querySelector("#inputProvenienza").value;
+        let cnt = 0;//contatore cani trovati data la provenienza
+        let max = 0;//posizione del cane piu pesante
+
+        for(let i=0; i<jsonArr.length; i++){
+            if(jsonArr[i].Provenienza == provenienzaSrc){
+                if(cnt == 0 || jsonArr[i].Peso > jsonArr[max].Peso){
+                    max = i;
+                }
+                cnt++;
+            }
+        }
+
+        if(cnt == 0){
+            vb.innerHTML = '<div class="alert alert-danger">Nessun JSON trovato</div>';
+        } else {
+            let resultTable = '<table class="table table-striped table-hover">';
+            resultTable += '<thead><tr>';
+            resultTable += '<th scope="col">Id</th>';
+            resultTable += '<th scope="col">Nome</th>';
+            resultTable += '<th scope="col">Razza</th>';
+            resultTable += '<th scope="col">Provenienza</th>';
+            resultTable += '<th scope="col">Peso</th>';
+            resultTable += '<th scope="col">Anni</th>';
+            resultTable += '</tr></thead>';
+            resultTable += '<tbody>';
+            resultTable += '<tr>';
+            resultTable += '<th scope="row">'+jsonArr[max].Id+ '</th>';
+            resultTable += '<td>'+jsonArr[max].Nome+ '</td>';
+            resultTable += '<td>'+jsonArr[max].Razza+ '</td>';
+            resultTable += '<td>'+jsonArr[max].Provenienza+ '</td>';
+            resultTable += '<td>'+jsonArr[max].Peso+ '</td>';
+            resultTable += '<td>'+jsonArr[max].Anni+ '</td>';
+            resultTable += '</tr>';
+            resultTable += '</tbody>';
+            resultTable += '<caption>cane con peso maggiore data la provenienza</caption>';
+            resultTable += '</table>';
+            vb.innerHTML = resultTable;
+        }
+    });
+
+  </script>
+</body>
+</html>

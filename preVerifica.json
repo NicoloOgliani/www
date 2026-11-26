@@ -1,0 +1,34 @@
+[
+    {
+        "marca": "fiat",
+        "modello": "punto",
+        "annoImm": "2001",
+        "provincia":"TO",
+        "uniProprietario": "true",
+        "km": 35000
+    },
+    {
+        "marca": "peugeot",
+        "modello": "208",
+        "annoImm": "2008",
+        "provincia":"NA",
+        "uniProprietario": "false",
+        "km": 22000
+    },
+    {
+        "marca": "renault",
+        "modello": "clio",
+        "annoImm": "2010",
+        "provincia":"MN",
+        "uniProprietario": "true",
+        "km": 12000
+    },
+    {
+        "marca": "audi",
+        "modello": "a3",
+        "annoImm": "2017",
+        "provincia":"BS",
+        "uniProprietario": "false",
+        "km": 350000
+    }
+]
