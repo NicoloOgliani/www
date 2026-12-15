@@ -1,151 +1,53 @@
-<!doctype html>
-<html lang="it" data-bs-theme="light">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Magazzino Ricambi - Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
-</head>
-<body class="bg-1">
-
-  <nav class="navbar md:navbar-expand bg-body border-bottom sticky-top px-4">
-    <div class="container-fluid">
-      <a class="navbar-brand fw-bold" href="index.html">📦 Magazzino Ricambi</a>
-      <button class="navbar-toggler btn-icon" type="button" data-bs-toggle="drawer" data-bs-target="#navDrawer" aria-label="Menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <dialog id="navDrawer" class="md:drawer drawer-start">
-        <div class="drawer-header">
-          <h5 class="drawer-title">Menu</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Chiudi"></button>
-        </div>
-        <div class="drawer-body">
-          <ul class="navbar-nav ms-auto gap-2">
-            <li class="nav-item"><a class="nav-link active fw-semibold" href="index.html">Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" href="articoli.html">Articoli & Veicoli</a></li>
-            <li class="nav-item"><a class="nav-link" href="clienti.html">Clienti & Fatture</a></li>
-            <li class="nav-item"><a class="nav-link" href="fornitori.html">Fornitori</a></li>
-            <li class="nav-item"><a class="nav-link" href="ordini.html">Ordini & Rifornimenti</a></li>
-          </ul>
-        </div>
-      </dialog>
-    </div>
-  </nav>
-
-  <main class="container py-6">
-    <header class="mb-6">
-      <h1 class="h2 fw-bold">Panoramica Magazzino</h1>
-      <p class="fg-3">Monitoraggio giacenze, ordini ai fornitori e fatturazione clienti.</p>
-    </header>
-
-    <!-- KPI Cards -->
-    <div class="row g-4 mb-6">
-      <div class="col-12 sm:col-6 lg:col-3">
-        <div class="card h-100">
-          <div class="card-body">
-            <span class="text-sm fg-3 fw-medium">Articoli a Catalogo</span>
-            <span class="fs-2xl fw-bold">1.248</span>
-            <span class="badge badge-subtle theme-primary align-self-start">8 Categorie</span>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 sm:col-6 lg:col-3">
-        <div class="card h-100 theme-danger card-subtle">
-          <div class="card-body">
-            <span class="text-sm fw-medium">Sotto Scorta Minima</span>
-            <span class="fs-2xl fw-bold">14</span>
-            <a href="articoli.html" class="text-sm fw-semibold">Verifica articoli →</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 sm:col-6 lg:col-3">
-        <div class="card h-100 theme-warning card-subtle">
-          <div class="card-body">
-            <span class="text-sm fw-medium">Ordini in Attesa ('Emesso')</span>
-            <span class="fs-2xl fw-bold">6</span>
-            <a href="ordini.html" class="text-sm fw-semibold">Gestisci ordini →</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-12 sm:col-6 lg:col-3">
-        <div class="card h-100 theme-success card-subtle">
-          <div class="card-body">
-            <span class="text-sm fw-medium">Fatture Emesse (2026)</span>
-            <span class="fs-2xl fw-bold">312</span>
-            <a href="clienti.html" class="text-sm fw-semibold">Vedi registro →</a>
+<div class="container">
+  <h1 class="mb-4">Dashboard Gestione Magazzino</h1>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Articoli</h5>
+          <p class="card-text">Visualizza, inserisci o elimina gli articoli a magazzino.</p>
+          <div class="mt-auto">
+            <a href="articoli.php?scelta=visualizzaArticoli" class="btn btn-primary w-100 mb-2">Lista Articoli</a>
+            <a href="articoli.php?scelta=formNuoviArticoli" class="btn btn-outline-primary w-100">Nuovo Articolo</a>
           </div>
         </div>
       </div>
     </div>
-
-    <!-- Accesso Rapido Sezioni -->
-    <div class="row g-4">
-      <div class="col-12 md:col-6">
-        <div class="card h-100">
-          <div class="card-header fw-semibold">Avvisi Scorta Minima (Tabella Articolo)</div>
-          <div class="table-responsive">
-            <table class="table table-hover mb-0">
-              <thead>
-                <tr>
-                  <th>Codice OE</th>
-                  <th>Descrizione</th>
-                  <th>Posizione</th>
-                  <th>Q.tà / Min</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-monospace">OE-7736451</td>
-                  <td>Pastiglie Freno Anteriori</td>
-                  <td>Scaffale A2 - Rip. 4</td>
-                  <td><span class="badge theme-danger">3 / 10</span></td>
-                </tr>
-                <tr>
-                  <td class="font-monospace">OE-9921044</td>
-                  <td>Filtro Olio Motore</td>
-                  <td>Scaffale B1 - Rip. 2</td>
-                  <td><span class="badge theme-warning">8 / 15</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-12 md:col-6">
-        <div class="card h-100">
-          <div class="card-header fw-semibold">Ultime Fatture Emesse (Tabella Fattura)</div>
-          <div class="table-responsive">
-            <table class="table table-hover mb-0">
-              <thead>
-                <tr>
-                  <th>N° / Anno</th>
-                  <th>Cliente</th>
-                  <th>Data e Ora</th>
-                  <th>Azione</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-monospace">104 / 2026</td>
-                  <td>Officina Rossi Srl</td>
-                  <td>10/12/2026 11:30</td>
-                  <td><a href="clienti.html" class="btn-subtle theme-primary btn-xs">Dettagli</a></td>
-                </tr>
-                <tr>
-                  <td class="font-monospace">103 / 2026</td>
-                  <td>Mario Bianchi</td>
-                  <td>09/12/2026 16:45</td>
-                  <td><a href="clienti.html" class="btn-subtle theme-primary btn-xs">Dettagli</a></td>
-                </tr>
-              </tbody>
-            </table>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Clienti</h5>
+          <p class="card-text">Gestisci anagrafica clienti, partite IVA e scontistiche.</p>
+          <div class="mt-auto">
+            <a href="clienti.php?scelta=visualizzaClienti" class="btn btn-primary w-100 mb-2">Lista Clienti</a>
+            <a href="clienti.php?scelta=formNuoviClienti" class="btn btn-outline-primary w-100">Nuovo Cliente</a>
           </div>
         </div>
       </div>
     </div>
-  </main>
-
-  <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
-</body>
-</html>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Fornitori</h5>
+          <p class="card-text">Gestisci anagrafica fornitori e contatti.</p>
+          <div class="mt-auto">
+            <a href="fornitore.php?scelta=visualizzaFornitori" class="btn btn-primary w-100 mb-2">Lista Fornitori</a>
+            <a href="fornitore.php?scelta=formNuovoFornitore" class="btn btn-outline-primary w-100">Nuovo Fornitore</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="card h-100">
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title">Fatture</h5>
+          <p class="card-text">Emetti e consulta le fatture di vendita ai clienti.</p>
+          <div class="mt-auto">
+            <a href="fatture.php?scelta=visualizzaFatture" class="btn btn-primary w-100 mb-2">Lista Fatture</a>
+            <a href="fatture.php?scelta=formNuoveFatture" class="btn btn-outline-primary w-100">Nuova Fattura</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
