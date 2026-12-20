@@ -1,10 +1,5 @@
-INSERT INTO Clienti (Tipo, CodiceFiscale, PartitaIva, Indirizzo, Telefono, Mail, ScontoPercentuale) VALUES
-('Privato', 'RSSMRA80A01A944X', NULL, 'Via Rizzoli, 12', '3331234567', 'mario.rossi@email.it', 0),
-('Privato', 'BNCGPP75M15D548K', NULL, 'Via Mazzini, 45', '3479876543', 'giuseppe.bianchi@email.it', 10),
-('Azienda', NULL, '01234560374', 'Via Emilia Est, 102', '059123456', 'info@emiliaeventi.it', 20),
-('Privato', 'VRDLRA92C41G337Z', NULL, 'Strada Repubblica, 8', '3205554433', 'laura.verdi@email.it', 5),
-('Ente Pubblico', NULL, '00123450398', 'Piazza del Popolo, 1', '0544998877', 'cultura@comune.ravenna.it', 25),
-('Associazione', NULL, '91023450401', 'Viale Ceccarini, 30', '0541667788', 'segreteria@cralrimini.it', 15);
+USE `cs05_p73`;
+
 -- 1. CATEGORIE
 INSERT INTO Categorie (Tipo, Descrizione) VALUES
 ('Frenante', 'Dischi, pastiglie, ganasce e componenti impianto frenante'),
@@ -30,14 +25,14 @@ INSERT INTO Clienti (Tipo, CodiceFiscale, PartitaIva, Indirizzo, Telefono, Mail,
 ('Azienda Trasporti', NULL, '03456780401', 'Via Adriatica, 88', '0541443322', 'logistica@trasportirom.it', 25);
 
 -- 4. ARTICOLI (ID generati: 1 -> 6)
--- Nota: rispettato il vincolo ScortaMinima < Quantita
-INSERT INTO Articoli (CodiceOE, Descrizione, Marca, Prezzo, Quantita, ScortaMinima, Scaffale, Ripiano) VALUES
-('OE-77362190', 'Kit Pastiglie Freno Anteriori Panda', 'Brembo', 45.50, 20, 5, 'A1', 'R2'),
-('OE-5Q0129620B', 'Filtro Aria Motore Golf VII', 'Bosch', 18.90, 35, 10, 'B3', 'R1'),
-('OE-55248394', 'Kit Distribuzione + Pompa Acqua', 'Dayco', 135.00, 12, 3, 'C1', 'R4'),
-('OE-1780982', 'Ammortizzatore Anteriore Destro', 'Monroe', 78.00, 10, 2, 'D2', 'R1'),
-('OE-8200768913', 'Filtro Olio Motore 1.5 dCi', 'Mann-Filter', 12.50, 50, 15, 'B3', 'R3'),
-('OE-51873924', 'Batteria Auto 60Ah 540A', 'Varta', 89.90, 15, 4, 'E1', 'R1');
+-- Nota: rispettato il vincolo ScortaMinima < Quantita e aggiunta la colonna Tipo
+INSERT INTO Articoli (CodiceOE, Tipo, Descrizione, Marca, Prezzo, Quantita, ScortaMinima, Scaffale, Ripiano) VALUES
+('OE-77362190', 'Frenante', 'Kit Pastiglie Freno Anteriori Panda', 'Brembo', 45.50, 20, 5, 'A1', 'R2'),
+('OE-5Q0129620B', 'Filtrazione', 'Filtro Aria Motore Golf VII', 'Bosch', 18.90, 35, 10, 'B3', 'R1'),
+('OE-55248394', 'Motore', 'Kit Distribuzione + Pompa Acqua', 'Dayco', 135.00, 12, 3, 'C1', 'R4'),
+('OE-1780982', 'Sospensioni', 'Ammortizzatore Anteriore Destro', 'Monroe', 78.00, 10, 2, 'D2', 'R1'),
+('OE-8200768913', 'Filtrazione', 'Filtro Olio Motore 1.5 dCi', 'Mann-Filter', 12.50, 50, 15, 'B3', 'R3'),
+('OE-51873924', 'Elettrico', 'Batteria Auto 60Ah 540A', 'Varta', 89.90, 15, 4, 'E1', 'R1');
 
 -- 5. ASSOCIA (Compatibilità Articoli <-> ModelliVeicoli)
 INSERT INTO Associa (Articolo, ModelloVeicolo) VALUES
