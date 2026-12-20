@@ -1,35 +1,34 @@
-<?php require_once("../include/libreria.php"); ?>
 <!doctype html>
 <html lang="it">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Gestione Magazzino - Articoli</title>
-        <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-        <link rel="stylesheet" href="https://jsdelivr.net">
+        <title>Gestione Magazzino</title>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
     </head>
     <body>
         <?php
-            scriviNavBarAdmin();
-            $scelta = $_REQUEST['scelta'] ?? "visualizzaArticoli";
+            $scelta;
+
+            if($_REQUEST['scelta'])
+                $scelta = $_REQUEST['scelta'];
+            else
+                $scelta = null;
             
-            echo('<div class="container">');
             switch($scelta){
                 case "visualizzaArticoli":
-                    echo('<div class="d-flex justify-content-between align-items-center mb-3">
-                            <h2>Lista Articoli</h2>
-                            <a href="articoli.php?scelta=formNuoviArticoli" class="btn btn-success">+ Nuovo Articolo</a>
-                          </div>');
-                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
+                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+
                     $query = "SELECT * FROM articoli";
                     $risultato = $db->query($query);
 
-                    if($risultato && $risultato->num_rows > 0){
+                    if($risultato->num_rows > 0){
                         echo('
-                            <table class="table table-striped align-middle">
+                            <table class="table table-striped">
                             <thead><tr>
                             <th scope="col">CodiceInterno</th>
                             <th scope="col">CodiceOE</th>
+                            <th scope="col">Tipo</th>
                             <th scope="col">Descrizione</th>
                             <th scope="col">Marca</th>
                             <th scope="col">Prezzo</th>
@@ -37,37 +36,89 @@
                             <th scope="col">ScortaMinima</th>
                             <th scope="col">Scaffale</th>
                             <th scope="col">Ripiano</th>
-                            <th scope="col" class="text-center">Azioni</th>
-                            </tr></thead><tbody>
+                            <th scope="col">Azioni</th>
+                            </thead><tbody>
                         ');
                         while($record = $risultato->fetch_assoc()){
                             echo('
                             <tr>
-                            <th scope="row">'.$record['CodiceInterno'].'</th>
-                            <td>'.$record['CodiceOE'].'</td>
-                            <td>'.$record['Descrizione'].'</td>
-                            <td>'.$record['Marca'].'</td>
-                            <td>'.$record['Prezzo'].' €</td>
-                            <td>'.$record['Quantita'].'</td>
-                            <td>'.$record['ScortaMinima'].'</td>
-                            <td>'.$record['Scaffale'].'</td>
-                            <td>'.$record['Ripiano'].'</td>
-                            <td class="text-center"><a class="btn btn-outline-danger btn-sm" href="articoli.php?scelta=eliminaArticolo&Codice='.$record['CodiceInterno'].'"><i class="bi bi-trash2-fill"></i></a></td>
+                            <td scope="row">'.$record['CodiceInterno'].'</td>
+                            <td scope="row">'.$record['CodiceOE'].'</td>
+                            <td scope="row">'.$record['Tipo'].'</td>
+                            <td scope="row">'.$record['Descrizione'].'</td>
+                            <td scope="row">'.$record['Marca'].'</td>
+                            <td scope="row">'.$record['Prezzo'].'</td>
+                            <td scope="row">'.$record['Quantita'].'</td>
+                            <td scope="row">'.$record['ScortaMinima'].'</td>
+                            <td scope="row">'.$record['Scaffale'].'</td>
+                            <td scope="row">'.$record['Ripiano'].'</td>
+                            <td class="text-center"><a class="btn btn-outline-danger btn-lg" href="articoli.php?scelta=eliminaArticolo&codice='.$record['CodiceInterno'].'">Elimina</a></td>
+                            <td class="text-center"><a class="btn btn-outline-danger btn-lg" href="rifornisce.php?scelta=visualizzaRifornimenti&codice='.$record['CodiceInterno'].'">Visualizza Rifornimenti</a></td>
+                            <td class="text-center"><a class="btn btn-outline-danger btn-lg" href="rifornisce.php?scelta=formNuovoRifornimento&codice='.$record['CodiceInterno'].'">Aggiungi Rifornimenti</a></td>
                             </tr>');
                         }
-                        echo('</tbody></table>');
-                    } else {
-                        echo('<div class="alert alert-info">Nessun Articolo inserito</div>');
+                    }
+                    else{
+                        echo('Nessun Articolo inserito');
                     }
                     $db->close();
                     break;
 
-                case "formNuoviArticoli":
-                    include("../include/articoli.html");
+                case "formNuovoArticolo":
+                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    ?>
+                    <form>
+                        <div class="row">
+                            <div class="col-4">
+                                <h4>Codice OE</h4>
+                                <input type="text" class="form-control" id="inputCodiceOE" name="inputCodiceOE" maxlength="30" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                                <h4>Tipo</h4>
+                                <select class="form-select" id="inputTipo" name="inputTipo" aria-describedby="inputGroup-sizing-default">
+                                <?php
+                                    $query = "SELECT * FROM Categorie";
+                                    $risultato = $db->query($query);
+
+                                    while($record = $risultato->fetch_assoc()){
+                                        echo('<option value="'.$record['Tipo'].'">'.$record['Tipo'].' '.$record['Descrizione'].'</option>');
+                                    }
+                                ?>
+                                </select>
+                                <br /><br />
+                                <h4>Descrizione</h4>
+                                <input type="text" class="form-control" id="inputDescrizione" name="inputDescrizione" maxlength="100" required aria-describedby="inputGroup-sizing-default">
+                            </div>
+                            <div class="col-4">
+                                <h4>Marca</h4>
+                                <input type="text" class="form-control" id="inputMarca" name="inputMarca" maxlength="30" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                                <h4>Prezzo</h4>
+                                <input type="number" class="form-control" id="inputPrezzo" name="inputPrezzo" min="0" step="0.01" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                                <h4>Quantita</h4>
+                                <input type="number" class="form-control" id="inputQuantita" name="inputQuantita" min="0" step="1" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                            </div>
+                            <div class="col-4">
+                                <h4>Scorta Minima</h4>
+                                <input type="number" class="form-control" id="inputScortaMinima" name="inputScortaMinima" min="0" step="1" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                                <h4>Scaffale</h4>
+                                <input type="text" class="form-control" id="inputScaffale" name="inputScaffale" maxlength="30" required aria-describedby="inputGroup-sizing-default">
+                                <br /><br />
+                                <h4>Ripiano</h4>
+                                <input type="text" class="form-control" id="inputRipiano" name="inputRipiano" maxlength="30" required aria-describedby="inputGroup-sizing-default">
+                            </div>
+                            <input type="hidden" name="scelta" value="inserisciArticoli">
+                            <button type="submit" class="btn btn-primary">Aggiungi nuovo Articolo</button>
+                        </div>
+                    </form>
+                    <?php
                     break;
 
                 case "inserisciArticoli":
                     $codiceOE = $_REQUEST['inputCodiceOE'];
+                    $tipo = $_REQUEST['inputTipo'];
                     $descrizione = $_REQUEST['inputDescrizione'];
                     $marca = $_REQUEST['inputMarca'];
                     $prezzo = $_REQUEST['inputPrezzo'];
@@ -76,34 +127,69 @@
                     $scaffale = $_REQUEST['inputScaffale'];
                     $ripiano = $_REQUEST['inputRipiano'];
 
-                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                    $query = "INSERT INTO articoli(CodiceOE, Descrizione, Marca, Prezzo, Quantita, ScortaMinima, Scaffale, Ripiano) VALUES (?,?,?,?,?,?,?,?)";
+                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $query = "INSERT INTO articoli(CodiceOE, Tipo, Descrizione, Marca, Prezzo, Quantita, ScortaMinima, Scaffale, Ripiano) VALUES (?,?,?,?,?,?,?,?)";
                     $richiesta = $db->prepare($query);
-                    $richiesta->bind_param("sssdiiss", $codiceOE, $descrizione, $marca, $prezzo, $quantita, $scortaMinima, $scaffale, $ripiano);
-                    
+                    $richiesta->bind_param("ssssdiiss", $codiceOE, $tipo, $descrizione, $marca, $prezzo, $quantita, $scortaMinima, $scaffale, $ripiano);
                     if($richiesta->execute())
-                        echo('<div class="alert alert-success text-center"><h3>Nuovo articolo inserito correttamente</h3><a href="articoli.php?scelta=visualizzaArticoli" class="btn btn-primary mt-2">Torna alla lista</a></div>');
+                        echo('<div class="alert alert-success text-center"><h3>Nuovo articolo inserito correttamente</h3></div>');
                     else
                         echo('<div class="alert alert-warning text-center"><h3>ERRORE in aggiunta nuovo articolo</h3></div>');
                     $db->close();
                     break;
 
                 case "eliminaArticolo":
-                    $codice = $_REQUEST['Codice'];
-                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
-                    $query = "DELETE FROM articoli WHERE CodiceInterno=?";
-                    $richiesta = $db->prepare($query);
+                    $codice = $_REQUEST['codice'];
+                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+
+                    //inizio pulizia: pulizia dell'associazione tra articolo e modelli veicolo
+                    $queryPuliziaModelliVeicoli = "DELETE FROM Associa WHERE Articolo=?";
+                    $richiesta = $db->prepare($queryPuliziaModelliVeicoli);
                     $richiesta->bind_param("i", $codice);
-                    
-                    if($richiesta->execute())
-                        echo('<div class="alert alert-success text-center"><h3>Articolo cancellato</h3><a href="articoli.php?scelta=visualizzaArticoli" class="btn btn-primary mt-2">Torna alla lista</a></div>');
+                    if($richiesta->execute()){              //in caso vada a buon fine, proseguo con la cancellazione di articolo e fatture
+                        $richiesta->close();
+
+                        $queryPuliziaFatture = "DELETE FROM Comprende WHERE Articolo=?";
+                        $richiesta = $db->prepare($queryPuliziaFatture);
+                        $richiesta->bind_param("i", $codice);
+                        if($richiesta->execute()){          //in caso vada a buon fine, proseguo con la cancellazione di articolo e ordine
+                            $richiesta->close();
+
+                            $queryPuliziaOrdine = "DELETE FROM Contiene WHERE Articolo=?";
+                            $richiesta = $db->prepare($queryPuliziaOrdine);
+                            $richiesta->bind_param("i", $codice);
+                            if($richiesta->execute()){      //in caso vada a buon fine, proseguo con la cancellazione di articolo e rifornisce
+                                $richiesta->close();
+
+                                $queryPuliziaRifornimenti = "DELETE FROM Rifornisce WHERE Articolo=?";
+                                $richiesta = $db->prepare($queryPuliziaRifornimenti);
+                                $richiesta->bind_param("i", $codice);
+                                if($richiesta->execute()){  //in caso vada a buon fine, concludo con la cancellazione dell'articolo stesso
+                                    $query = "DELETE FROM articoli WHERE CodiceInterno=?";
+                                    $richiesta = $db->prepare($query);
+                                    $richiesta->bind_param("i", $codice);
+                                    
+                                    if($richiesta->execute())
+                                        echo('<div class="alert alert-success text-center"><h3>Articolo Cancellato</h3></div>');
+                                    else
+                                        echo('<div class="alert alert-warning text-center"><h3>ERRORE in eliminazione articolo</h3></div>');
+                                }
+                                else
+                                    echo('<div class="alert alert-warning text-center"><h3>ERRORE in eliminazione articolo</h3></div>');
+                            }
+                            else
+                                echo('<div class="alert alert-warning text-center"><h3>ERRORE in eliminazione articolo</h3></div>');
+                        }
+                        else
+                            echo('<div class="alert alert-warning text-center"><h3>ERRORE in eliminazione articolo</h3></div>');
+                    }
                     else
-                        echo('<div class="alert alert-warning text-center"><h3>ERRORE in cancellazione articolo</h3></div>');
+                        echo('<div class="alert alert-warning text-center"><h3>ERRORE in eliminazione articolo</h3></div>');
                     $db->close();
                     break;
             }
-            echo('</div>');
         ?>    
-        <script src="https://jsdelivr.net" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
     </body>
 </html>
