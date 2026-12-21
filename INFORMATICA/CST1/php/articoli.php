@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
             
             switch($scelta){
                 case "visualizzaArticoli":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM articoli";
                     $risultato = $db->query($query);
@@ -65,7 +69,7 @@
                     break;
 
                 case "formNuovoArticolo":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                     <form>
                         <div class="row">
@@ -127,7 +131,7 @@
                     $scaffale = $_REQUEST['inputScaffale'];
                     $ripiano = $_REQUEST['inputRipiano'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO articoli(CodiceOE, Tipo, Descrizione, Marca, Prezzo, Quantita, ScortaMinima, Scaffale, Ripiano) VALUES (?,?,?,?,?,?,?,?)";
                     $richiesta = $db->prepare($query);
                     $richiesta->bind_param("ssssdiiss", $codiceOE, $tipo, $descrizione, $marca, $prezzo, $quantita, $scortaMinima, $scaffale, $ripiano);
@@ -140,7 +144,7 @@
 
                 case "eliminaArticolo":
                     $codice = $_REQUEST['codice'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     //inizio pulizia: pulizia dell'associazione tra articolo e modelli veicolo
                     $queryPuliziaModelliVeicoli = "DELETE FROM Associa WHERE Articolo=?";

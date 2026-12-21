@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -19,7 +23,7 @@
                 case "visualizzaInformazioniOrdine":
                     $codiceOrdine = $_REQUEST['codiceOrdine'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM Contiene WHERE Ordine=$codiceOrdine";
                     $risultato = $db->query($query);
@@ -51,7 +55,7 @@
                     break;
 
                 case "formAggiungiArticoliOrdine":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $codice = $_REQUEST['codiceOrdine'];
                     ?>
                     <form>
@@ -92,7 +96,7 @@
                     $articolo = $_REQUEST['inputCodiceArticolo'];
                     $quantita = $_REQUEST['inputQuantita'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $queryPrezzo = "SELECT Prezzo FROM Articoli WHERE CodiceInterno = $articolo";
                     $risultato = $db->query($queryPrezzo);
                     $risultato = $risultato->fetch_assoc();
@@ -113,7 +117,7 @@
                     $ordine = $_REQUEST['codiceOrdine'];
                     $articolo = $_REQUEST['codiceArticolo'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "DELETE FROM contiene WHERE Ordine=? AND Articolo=?";
                     $richiesta = $db->prepare($query);
                     $richiesta->bind_param("ii", $ordine, $articolo);

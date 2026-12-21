@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
 
             switch($scelta){
                 case "visualizzaCategorie":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM Categorie";
                     $risultato = $db->query($query);
@@ -65,7 +69,7 @@
                     $tipo = $_REQUEST['inputTipo'];
                     $descrizione = $_REQUEST['inputDescrizione'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO categorie(Tipo, Descrizione) VALUES (?, ?)";
                     $richiesta = $db->prepare($query);
                     $richiesta->bind_param("ss", $tipo, $descrizione);

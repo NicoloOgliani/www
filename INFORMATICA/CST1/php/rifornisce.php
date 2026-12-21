@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -19,7 +23,7 @@
                 case "visualizzaRifornimenti":
                     $codice = $_REQUEST['codice'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "SELECT * FROM rifornisce WHERE Articolo=$codice";
                     $risultato = $db->query($query);
 
@@ -51,7 +55,7 @@
                     break;
                 case "formNuovoRifornimento":
                     $codiceArticolo = $_REQUEST['codice'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                     <form>
                         <div class="row">
@@ -93,7 +97,7 @@
                     $prezzo = $_REQUEST['inputPrezzo'];
                     $tempo = $_REQUEST['inputTempo'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO rifornisce(Fornitore, Articolo, Prezzo, Tempo) VALUES (?,?,?,?)";
                     $risultato = $db->prepare($query);
                     $risultato = $risultato->fetch_assoc("siii", $fornitore, $articolo, $prezzo, $tempo);
@@ -108,7 +112,7 @@
                     $fornitore = $_REQUEST['fornitore'];
                     $articolo = $_REQUEST['articolo'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "DELETE FROM rifornisce WHERE Fornitore=? AND Articolo=?";
                     $richiesta = $db->prepare($query);
                     $richiesta->bind_param("si", $fornitore, $articolo);

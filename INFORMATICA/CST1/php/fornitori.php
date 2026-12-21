@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
 
             switch($scelta){
                 case "visualizzaFornitori":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM fornitori";
                     $risultato = $db->query($query);
@@ -87,7 +91,7 @@
                     $telefono = $_REQUEST['inputTelefono'];
                     $mail = $_REQUEST['inputMail'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "INSERT INTO fornitori(PartitaIva, RagioneSociale, indirizzo, telefono, mail) VALUES (?,?,?,?,?)";
                     $richiesta = $db->prepare($query);
@@ -102,7 +106,7 @@
                 case "eliminaFornitore":
                     $partitaIva = $_REQUEST['PartitaIva'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $queryPulizia = "DELETE FROM Rifornisce WHERE Fornitore=?";
                     $richiesta = $db->prepare($queryPulizia);
                     $richiesta->bind_param("s", $partitaIva);

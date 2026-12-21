@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
 
             switch($scelta){
                 case "visualizzaAssociazioni":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM Associa";
                     $risultato = $db->query($query);
@@ -47,7 +51,7 @@
                 
                 case "formNuovaAssociazione":
                     $codice = $_REQUEST['codice'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                         <form>
                         <div class="row">
@@ -81,7 +85,7 @@
                     $articolo = $_REQUEST['inputArticolo'];
                     $modello = $_REQUEST['inputModelloVeicolo'];
                     
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO Associa(Articolo, ModelloVeicolo) VALUES (?,?)";
                     $richiesta = $db->prepare($query);
                     $richiesta = $richiesta->bind_param("ii", $articolo, $modello);
@@ -96,7 +100,7 @@
                     $articolo = $_REQUEST['articolo'];
                     $modello = $_REQUEST['modello'];
                     
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "DELETE FROM Associa WHERE Articolo=? AND ModelloVeicolo=?";
                     $richiesta = $db->prepare($query);
                     $richiesta = $richiesta->bind_param("ii", $articolo, $modello);

@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -7,6 +10,7 @@
         <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">    </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -16,7 +20,7 @@
 
             switch($scelta){
                 case "visualizzaClienti":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM clienti";
                     $risultato = $db->query($query);
@@ -58,7 +62,7 @@
                     break;
 
                 case "formNuoviClienti":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                     <form>
                         <div class="row">
@@ -103,7 +107,7 @@
                     $mail = $_REQUEST['inputMail'];
                     $sconto = $_REQUEST['inputScontoPercentuale'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "INSERT INTO clienti(tipo, codiceFiscale, partitaIva, indirizzo, telefono, mail, scontoPercentuale) VALUES (?,?,?,?,?,?,?)";
                     $richiesta = $db->prepare($query);
@@ -117,7 +121,7 @@
 
                 case "cancellaCliente":
                     $codice = $_REQUEST['Codice'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "DELETE FROM clienti WHERE Codice=?";
                     $richiesta = $db->prepare($query);

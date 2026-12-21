@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -21,7 +25,7 @@
                     $numero = $_REQUEST['numero'];
                     $anno = $_REQUEST['anno'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM Comprende WHERE Articolo=$articolo AND Fattura=$numero AND anno=$anno";
                     $risultato = $db->query($query);
@@ -57,7 +61,7 @@
                 case "formAggiungiInformazioniFattura":
                     $numeroFattura = $_REQUEST['numero'];
                     $annoFattura = $_REQUEST['anno'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                     <form>
                         <div class="row">
@@ -106,7 +110,7 @@
                     $codiceArticolo = $_REQUEST['inputCodiceArticolo'];
                     $quantita = $_REQUEST['inputQuantita'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $queryPrezzo = "SELECT Prezzo FROM Articoli WHERE CodiceInterno=$codiceArticolo";
                     $risultato = $db->query($query);
                     $risultato = $risultato->fetch_assoc($risultato);
@@ -128,7 +132,7 @@
                     $annoFattura = $_REQUEST['anno'];
                     $codiceArticolo = $_REQUEST['codiceArticolo'];
 
-                    $db = new mysqli("localhost", "root", "root", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "DELETE FROM comprende WHERE Articolo=$codiceArticolo AND Fattura=$numeroFattura AND AnnoFattura=$annoFattura";
                     $richiesta = $db->prepare($query);
 

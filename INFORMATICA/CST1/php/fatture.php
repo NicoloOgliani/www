@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
     <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
 
             switch($scelta){
                 case "visualizzaFatture":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM fatture";
                     $risultato = $db->query($query);
@@ -52,7 +56,7 @@
                     break;
 
                 case "formNuovaFattura":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     ?>
                     <form>
                         <div class="row">
@@ -93,7 +97,7 @@
                     $dataOra = $_REQUEST['inputDataOra'];
                     $codice = $_REQUEST['inputCodiceCliente'];
 
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO fatture(Numero, Anno, DataOra, CodiceCliente) VALUES (?,?,?,?)";
 
                     $richiesta = $db->prepare($query);
@@ -109,7 +113,7 @@
                     $numero = $_REQUEST['numero'];
                     $anno = $_REQUEST['anno'];
 
-                    $db = new mysqli("localhost", "root", "root", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $queryPulizia = "DELETE FROM Comprende WHERE Fattura=? AND AnnoFattura=?";
                     $richiesta = $db->prepare($queryPulizia);

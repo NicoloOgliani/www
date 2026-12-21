@@ -1,4 +1,7 @@
 <!doctype html>
+<?php
+    require("../include/libreria.php");
+?>
 <html lang="it">
   <head>
         <meta charset="utf-8">
@@ -8,6 +11,7 @@
     </head>
     <body>
         <?php
+            scriviNavBarAdmin();
             $scelta;
 
             if($_REQUEST['scelta'])
@@ -17,7 +21,7 @@
             
             switch($scelta){
                 case "visualizzaModelli":
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $query = "SELECT * FROM ModelliVeicoli";
                     $risultato = $db->query($query);
@@ -80,7 +84,7 @@
                     $nome = $_REQUEST['inputNome'];
                     $anno = $_REQUEST['inputAnno'];
                     
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
                     $query = "INSERT INTO ModelliVeicoli(CasaCostruttrice, Nome, Anno) VALUES (?,?,?)";
                     $richiesta = $db->prepare($query);
                     $richiesta = $richiesta->bind_param("ssi", $casaCostruttrice, $nome, $anno);
@@ -93,7 +97,7 @@
 
                 case "eliminaModello":
                     $codice = $_REQUEST['codice'];
-                    $db = new mysqli("localhost", "root", "", "cs05_p73");
+                    $db = new mysqli($DB_HOST, $DB_USER, $DB_PASSWORD, $DB_NAME);
 
                     $queryPulizia = "DELETE FROM Associa WHERE ModelloVeicolo=?";
                     $richiesta = $db->prepare($queryPulizia);
